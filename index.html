@@ -118,6 +118,10 @@ dialog{border:0;border-radius:12px;background:var(--bg);color:var(--ink);padding
 @media(max-width:640px){.rh select{flex:1 1 100%;order:5}.pg{margin:10px 8px 24px}.pg .acts .btn{flex:1 1 auto}}
 #toast{position:fixed;z-index:30;left:50%;bottom:24px;transform:translateX(-50%);background:#1f1206;color:#fff;border-radius:10px;padding:6px 8px 6px 18px;display:flex;gap:12px;align-items:center;max-width:calc(100vw - 32px);width:max-content;min-height:56px}#toast button{background:none;border:0;font-weight:800;text-decoration:underline;padding:0 10px}@media(max-width:900px){#toast{bottom:92px}}
 </style>
+<style>
+#insta{width:min(420px,calc(100vw - 32px));text-align:center;padding:26px 24px 20px;border-top-color:#ff7a1a}#insta .m svg{width:132px;height:auto;display:block;margin:0 auto 10px}#insta h2{font-size:30px;line-height:1.05;outline:0}#insta p{margin:12px auto 20px;max-width:32ch}#insta a,#insta button{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;border-radius:10px;font-weight:800;font-size:17px}#insta a{background:#ff7a1a;color:#1f1206;text-decoration:none}#insta button{border:0;background:none;margin-top:6px;text-decoration:underline;text-underline-offset:4px;color:inherit;font-weight:700}#insta[open]{animation:chega .35s ease-out}@keyframes chega{from{transform:translateY(40px);opacity:0}}@media(prefers-reduced-motion:reduce){#insta[open]{animation:none}}
+</style>
+<dialog id="insta" aria-labelledby="inst"><div class="m" aria-hidden="true"></div><h2 id="inst" tabindex="-1">Segue a gente no Instagram?</h2><p>Todo dia tem um versículo da leitura, novidades do projeto e, claro, o Marcos.</p><a id="insi" href="https://www.instagram.com/ooplanoperfeito/" target="_blank" rel="noopener">Seguir @ooplanoperfeito</a><button id="insn">Agora não</button></dialog>
 <dialog id="dlg" aria-labelledby="bname"><h2 id="bname"></h2><p class="sub" id="binfo"></p><div class="chs" id="bchs"></div><div class="acts"><button class="btn" id="ball"></button><button class="btn" id="bclose">Fechar</button></div></dialog>
 <dialog id="rd" aria-labelledby="rt"><div class="rh"><button class="btn" id="rclose">Voltar</button><button class="btn" id="fm" aria-label="Diminuir letra">A−</button><button class="btn" id="fp" aria-label="Aumentar letra">A+</button><select id="ver" aria-label="Tradução"><option value="bl">Bíblia Livre (Almeida atualizada)</option><option value="nv">Nova Bíblia Viva (linguagem simples)</option></select></div>
 <div class="pg"><h2 id="rt" tabindex="-1"></h2><p class="sub" id="rs"></p><div id="txt" lang="pt-BR"></div><div class="acts"><button class="btn" id="rdone"></button><button class="btn" id="rprev">Capítulo anterior</button><button class="btn" id="rnext">Próximo capítulo</button><button class="btn" id="rtog"></button></div><a id="a21" target="_blank" rel="noopener">Ler este capítulo na Almeida Século 21, no YouVersion</a>
@@ -542,7 +546,7 @@ async function contas(){
     const slow=setTimeout(()=>say('Ainda conectando para buscar seu progresso…'),10000);
     stop=D.onSnapshot(col,{includeMetadataChanges:true},s=>{
       s.docs.forEach(x=>take(x.id,x.data()));
-      const prim=!s.metadata.fromCache&&!ready;if(prim){ready=true;clearTimeout(slow);say('Olá, '+nome(u)+'! Progresso salvo na sua conta')}
+      const prim=!s.metadata.fromCache&&!ready;if(prim){ready=true;clearTimeout(slow);say('Olá, '+nome(u)+'! Progresso salvo na sua conta');convida()}
       build();if(frame.c!==S.canon){frame();frame.c=S.canon}draw();
       if(prim&&s.empty)traz();
     },e=>{clearTimeout(slow);ready=false;draw();say(e.code==='permission-denied'?'O banco recusou o acesso. Confira as regras do Firestore.':'Não consegui carregar seu progresso. Recarregue a página.')});
@@ -551,6 +555,16 @@ async function contas(){
   function traz(){let o=null;try{o=JSON.parse(localStorage.getItem(LS));}catch(e){}if(!o)return;const ks=Object.keys(o).filter(k=>k==='ajustes'||B[k]);ks.forEach(k=>take(k,o[k]));build();frame();draw();ks.forEach(save);
     espera().then(ok=>{if(ok)try{localStorage.removeItem(LS)}catch(e){}});if(ks.length)toast('Trouxemos o que você já tinha marcado neste navegador')}
 }
+// ---- convite do Instagram: some para quem tocou em seguir; para os outros, volta só uma vez, depois de 7 dias ----
+const LI='planoinsta';let convidou=false;
+function convida(){
+  if(convidou)return;convidou=true;let v={n:0,t:0};try{v={...v,...JSON.parse(localStorage.getItem(LI)||'{}')}}catch(e){return}
+  if(v.ok||v.n>1||(v.n&&Date.now()-v.t<7*DAY))return;
+  const guarda=ok=>{try{localStorage.setItem(LI,JSON.stringify({n:v.n+1,t:Date.now(),ok}))}catch(e){}};let t=0;
+  const abreInsta=()=>{if(document.body.classList.contains('fora'))return;if(document.querySelector('dialog[open]')||/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||'')){if(t++<40)setTimeout(abreInsta,15000);return}
+    $('insta').querySelector('.m').innerHTML=MARCOS.oi||MARCOS.joia;guarda(false);$('insta').showModal();$('inst').focus()};
+  $('insi').onclick=()=>{guarda(true);$('insta').close()};$('insn').onclick=()=>$('insta').close();$('insta').onclick=e=>{if(e.target===$('insta'))$('insta').close()};
+  setTimeout(abreInsta,1800)}
 build();frame();draw();contas();
 }
 </script></body></html>
