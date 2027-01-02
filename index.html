@@ -114,6 +114,8 @@ dialog{border:0;border-radius:12px;background:var(--bg);color:var(--ink);padding
 #rd{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border:0;border-radius:0;padding:0;background:var(--mesa)}.rh{position:sticky;top:0;z-index:1;background:var(--capa);color:#fff;padding:10px max(16px,calc(50vw - 420px));display:flex;flex-wrap:wrap;gap:8px;align-items:center}.rh :focus-visible{outline-color:#ffc56b}.rh select{width:auto;flex:0 1 300px;margin-left:auto;background:#fff;color:#1f1206}
 .pg{max-width:860px;margin:24px auto 40px;background:var(--bg);border-radius:6px;padding:clamp(30px,6vw,72px) clamp(22px,8vw,100px) 60px;box-shadow:0 4px 0 var(--folha),0 8px 0 var(--bg),0 12px 0 var(--folha)}.pg h2{outline:0;font-size:clamp(40px,6vw,64px)}
 #txt{font:400 var(--fs,19px)/1.75 Texto,Georgia,serif;margin-top:26px}#txt p{margin:0 0 .75em}#txt .q{padding-left:1.2em;margin-bottom:.2em}#txt .q2{padding-left:2.4em;margin-bottom:.2em}#txt .d{display:block;width:auto;min-height:0;border-radius:0;box-shadow:none;font-size:inherit;font-weight:400;color:var(--soft);font-style:italic}#txt .h{font-weight:700;margin-top:1em}#txt sup{font:800 .62em Titulos;color:light-dark(#b34700,#ff9a4d);margin-right:.35em;line-height:0}#txt sup.alvo{background:#ffc56b;color:#1f1206;border-radius:4px;padding:2px 5px}
+#caneta #cni{flex:1 1 100%;background:#ff7a1a;color:#1f1206;border-radius:10px;text-decoration:none;order:-1}#cnq{order:-2}
+#arte{width:min(460px,calc(100vw - 20px));max-height:96vh;max-height:96dvh;padding:18px 20px}#arte h2{font-size:26px;outline:0}#arim{display:block;margin:12px auto 0;max-width:100%;height:auto;max-height:50vh;max-height:50dvh;border-radius:8px;box-shadow:0 0 0 1px var(--line)}#arim:not([src]){visibility:hidden;height:50vh;height:50dvh}#arte.nada #arim{display:none}#arst:not(:empty){margin-top:12px;font-weight:700}.arl{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:14px}.arc,.arf{display:flex;gap:8px}.arc button{width:46px;height:46px;border-radius:50%;border:2px solid #8a7667}.arc [data-ac="0"]{background:#ff7a1a}.arc [data-ac="1"]{background:#062175}.arc [data-ac="2"]{background:#fbf3ec}.arc [aria-pressed=true]{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--ink)}.arf button{min-height:46px;padding:0 16px;border:1.5px solid var(--ink);border-radius:8px;background:none;color:inherit;font-weight:700}.arf [aria-pressed=true]{background:var(--ink);color:var(--bg)}#arte .acts{margin-top:16px;gap:8px;flex-wrap:nowrap}#arte .acts .btn{flex:1 1 auto;min-height:46px;padding-inline:8px}#caneta .cores{gap:4px}#caneta .cores button{width:44px;height:44px}#caneta{column-gap:4px}#caneta button{padding-inline:6px}#caneta .cores button{padding:0}#arsh,#arte.so #arbx{background:var(--capa);border-color:var(--capa);color:#fff}#arte .regra{margin-top:10px}@media(hover:hover) and (pointer:fine){#ardc{display:none}}
 #dica{margin-top:20px;font-size:15px;color:var(--soft)}#txt .vs{cursor:pointer;-webkit-tap-highlight-color:transparent;padding:.1em 0;border-radius:3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}#txt .vs.sl{text-decoration:underline dotted 2px #b34700;text-underline-offset:5px}
 .m0{--mt:#ffe868}.m1{--mt:#ffc98f}.m2{--mt:#bdeba3}.m3{--mt:#b9d6ff}#txt .vs[class*=" m"],#dest .tx{background:linear-gradient(transparent 6%,var(--mt) 6% 94%,transparent 94%);color:#1f1206;padding-inline:3px;margin-inline:-3px;-webkit-box-decoration-break:clone;box-decoration-break:clone;border-radius:4px}#txt .vs[class*=" m"] sup{color:#8a3600}
 #caneta{position:fixed;z-index:5;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);background:#1f1206;color:#fff;border-radius:16px;padding:10px 14px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 10px;width:max-content;max-width:calc(100vw - 20px);box-shadow:0 6px 24px #0006}#caneta[hidden]{display:none}#cnq{flex:1 1 100%;text-align:center;font-weight:700;font-size:15px}.cores{display:flex;gap:6px}#caneta button{border:0;background:none;color:#fff;font-weight:700;min-height:46px;padding:0 8px;text-decoration:underline;text-underline-offset:4px}#caneta .cores button{width:46px;height:46px;padding:0;border-radius:50%;border:3px solid #1f1206;outline:2px solid transparent}#caneta .cores button:focus-visible{outline-color:#fff}.cores [data-cor="0"]{background:#ffe868!important}.cores [data-cor="1"]{background:#ffc98f!important}.cores [data-cor="2"]{background:#bdeba3!important}.cores [data-cor="3"]{background:#b9d6ff!important}#rd.cn .pg{padding-bottom:170px}
@@ -126,11 +128,12 @@ dialog{border:0;border-radius:12px;background:var(--bg);color:var(--ink);padding
 #insta{width:min(420px,calc(100vw - 32px));text-align:center;padding:26px 24px 20px;border-top-color:#ff7a1a}#insta .m svg{width:132px;height:auto;display:block;margin:0 auto 10px}#insta h2{font-size:30px;line-height:1.05;outline:0}#insta p{margin:12px auto 20px;max-width:32ch}#insta a,#insta button{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;border-radius:10px;font-weight:800;font-size:17px}#insta a{background:#ff7a1a;color:#1f1206;text-decoration:none}#insta button{border:0;background:none;margin-top:6px;text-decoration:underline;text-underline-offset:4px;color:inherit;font-weight:700}#insta[open]{animation:chega .35s ease-out}@keyframes chega{from{transform:translateY(40px);opacity:0}}@media(prefers-reduced-motion:reduce){#insta[open]{animation:none}}
 </style>
 <dialog id="insta" aria-labelledby="inst"><div class="m" aria-hidden="true"></div><h2 id="inst" tabindex="-1">Segue a gente no Instagram?</h2><p>Todo dia tem um versículo da leitura, novidades do projeto e, claro, o Marcos.</p><a id="insi" href="https://www.instagram.com/ooplanoperfeito/" target="_blank" rel="noopener">Seguir @ooplanoperfeito</a><button id="insn">Agora não</button></dialog>
+<dialog id="arte" aria-labelledby="art"><h2 id="art" tabindex="-1">Sua imagem</h2><img id="arim" alt=""><p id="arst" role="status"></p><div class="arl"><div role="group" aria-label="Cor da imagem" class="arc"><button data-ac="0" aria-label="Laranja"></button><button data-ac="1" aria-label="Azul"></button><button data-ac="2" aria-label="Claro"></button></div><div role="group" aria-label="Formato da imagem" class="arf"><button data-af="s">Story</button><button data-af="p">Post</button></div></div><div class="acts"><button class="btn" id="arsh">Compartilhar</button><button class="btn" id="arbx">Baixar</button><button class="btn" id="arx">Fechar</button></div><p class="regra" id="ardc">No celular, você também pode segurar o dedo na imagem para salvar.</p></dialog>
 <dialog id="dlg" aria-labelledby="bname"><h2 id="bname"></h2><p class="sub" id="binfo"></p><div class="chs" id="bchs"></div><div class="acts"><button class="btn" id="ball"></button><button class="btn" id="bclose">Fechar</button></div></dialog>
 <dialog id="rd" aria-labelledby="rt"><div class="rh"><button class="btn" id="rclose">Voltar</button><button class="btn" id="fm" aria-label="Diminuir letra">A−</button><button class="btn" id="fp" aria-label="Aumentar letra">A+</button><select id="ver" aria-label="Tradução"><option value="bl">Bíblia Livre (Almeida atualizada)</option><option value="nv">Nova Bíblia Viva (linguagem simples)</option></select></div>
-<div class="pg"><h2 id="rt" tabindex="-1"></h2><p class="sub" id="rs"></p><p id="dica" hidden>Toque em um versículo para destacar com marca-texto.</p><div id="txt" lang="pt-BR"></div><div class="acts"><button class="btn" id="rdone"></button><button class="btn" id="rprev">Capítulo anterior</button><button class="btn" id="rnext">Próximo capítulo</button><button class="btn" id="rtog"></button></div><a id="a21" target="_blank" rel="noopener">Ler este capítulo na Almeida Século 21, no YouVersion</a>
+<div class="pg"><h2 id="rt" tabindex="-1"></h2><p class="sub" id="rs"></p><p id="dica" hidden>Toque em um versículo para destacar ou criar uma imagem dele.</p><div id="txt" lang="pt-BR"></div><div class="acts"><button class="btn" id="rdone"></button><button class="btn" id="rprev">Capítulo anterior</button><button class="btn" id="rnext">Próximo capítulo</button><button class="btn" id="rtog"></button></div><a id="a21" target="_blank" rel="noopener">Ler este capítulo na Almeida Século 21, no YouVersion</a>
 <p class="cr" id="cbl">Bíblia Livre (BLIVRE), © Diego Santos, Mario Sérgio e Marco Teles, <a href="https://sites.google.com/site/biblialivre/">Projeto Bíblia Livre</a>, fevereiro de 2018. Licença <a href="https://creativecommons.org/licenses/by/3.0/br/">Creative Commons Atribuição 3.0 Brasil</a>. Notas de rodapé omitidas.</p>
-<p class="cr" id="cnv">Biblica® Open Nova Bíblia Viva™, © 2007, 2010 Biblica, Inc. “Biblica” é uma marca registrada no Escritório de Patentes e Marcas dos Estados Unidos por Biblica, Inc. Usado com permissão. Licença <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Obra original em <a href="https://open.bible/">open.bible</a>. Notas de rodapé omitidas.</p></div><div id="caneta" role="group" aria-label="Marca-texto" hidden><p id="cnq"></p><div class="cores"><button data-cor="0" aria-label="Destacar de amarelo"></button><button data-cor="1" aria-label="Destacar de laranja"></button><button data-cor="2" aria-label="Destacar de verde"></button><button data-cor="3" aria-label="Destacar de azul"></button></div><button id="cnx">Apagar</button><button id="cnc">Copiar</button><button id="cnf" aria-label="Fechar o marca-texto">Fechar</button></div></dialog>
+<p class="cr" id="cnv">Biblica® Open Nova Bíblia Viva™, © 2007, 2010 Biblica, Inc. “Biblica” é uma marca registrada no Escritório de Patentes e Marcas dos Estados Unidos por Biblica, Inc. Usado com permissão. Licença <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Obra original em <a href="https://open.bible/">open.bible</a>. Notas de rodapé omitidas.</p></div><div id="caneta" role="group" aria-label="Marca-texto" hidden><p id="cnq"></p><div class="cores"><button data-cor="0" aria-label="Destacar de amarelo"></button><button data-cor="1" aria-label="Destacar de laranja"></button><button data-cor="2" aria-label="Destacar de verde"></button><button data-cor="3" aria-label="Destacar de azul"></button></div><button id="cni">Criar imagem</button><button id="cnx">Apagar</button><button id="cnc">Copiar</button><button id="cnf" aria-label="Fechar o marca-texto">Fechar</button></div></dialog>
 <div id="toast" role="status" hidden><span id="tmsg"></span><button id="undo">Desfazer</button></div>
 <script>
 // troca de página, capa e fita do marcador
@@ -171,11 +174,11 @@ function item(x,modo){
 async function mostra(){
   if(!MUR)return;const n=++carga;E('mvz').textContent='Abrindo o mural…';
   try{
-    const pend=await MUR.pend();const [ok,meus]=await Promise.all([MUR.lista(mes),MUR.meus()]);if(n!==carga)return;
+    const pend=await MUR.pend();const [ok,meus]=await Promise.all([mes==='2027-01'?Promise.all([MUR.lista(mes),MUR.lista('2026-12')]).then(x=>x.flat()):MUR.lista(mes),MUR.meus()]);if(n!==carga)return;
     MUR.chefe=!!pend;E('mpend').hidden=!pend||!pend.length;E('mpl').replaceChildren(...(pend||[]).map(x=>item(x,'pend')));
     const l=[...(mes===chave(new Date())&&!pend?meus.filter(x=>!x.ok):[]),...ok].sort((a,b)=>b.em-a.em);
     E('ml').replaceChildren(...l.map(x=>item(x)));const [a,m]=mes.split('-');E('mtit').textContent='Recados de '+MESES[m-1]+(MUR.demo?' (exemplos)':'');E('mvz').textContent=l.length?'':'Ainda não tem recado por aqui. O primeiro pode ser o seu.';
-    E('mant').textContent=mes===chave(new Date())?'Ver o mês anterior':'Voltar para este mês';
+    E('mant').hidden=chave(new Date())<='2027-01';E('mant').textContent=mes===chave(new Date())?'Ver o mês anterior':'Voltar para este mês';
   }catch(e){if(n===carga)E('mvz').textContent='Não consegui abrir o mural. Verifique a conexão e tente de novo.'}
 }
 function ligaMural(m){MUR=m;mes=chave(new Date());E('mnome').value=m.nome.split(' ')[0];if(atual==='mural')mostra()}
@@ -419,7 +422,7 @@ const size=n=>{pref({fs:Math.min(28,Math.max(15,S.fs+n))});$('txt').style.setPro
 // ---- marca-texto: cada destaque é guardado pelo livro, capítulo e versículo do texto, e vale nas duas traduções ----
 let MT={},alvo=new Set(),dq=12,dvez=0;
 const corDe=k=>MT[k]?+String(MT[k]).split('|')[0]:-1;
-function tinta(){for(const e of $('txt').querySelectorAll('.vs')){const c=corDe(e.dataset.k);e.className='vs'+(alvo.has(e.dataset.k)?' sl':'')+(c>=0&&c<4?' m'+c:'')}$('dica').hidden=!ready||!!Object.keys(MT).length||!$('txt').querySelector('.vs')}
+function tinta(){for(const e of $('txt').querySelectorAll('.vs')){const c=corDe(e.dataset.k);e.className='vs'+(alvo.has(e.dataset.k)?' sl':'')+(c>=0&&c<4?' m'+c:'')}$('dica').hidden=!ready||jaFez()||!$('txt').querySelector('.vs')}
 function larga(){alvo.clear();$('caneta').hidden=true;$('rd').classList.remove('cn')}
 const ordena=l=>l.sort((a,b)=>{const [x,y]=a.split(':'),[z,w]=b.split(':');return x===z?y-w:+x.split(' ')[1]-z.split(' ')[1]});
 function barraMT(){if(!alvo.size){larga();tinta();return}$('cnq').textContent=alvo.size===1?'1 versículo escolhido':alvo.size+' versículos escolhidos';$('cnx').hidden=![...alvo].some(k=>MT[k]);$('caneta').hidden=false;$('rd').classList.add('cn');tinta()}
@@ -428,8 +431,54 @@ $('caneta').addEventListener('click',async e=>{const t=e.target.closest('button'
   if(t.dataset.cor){const d=Date.now();MT={...MT};for(const k of alvo)MT[k]=t.dataset.cor+'|'+d;save('marcas');larga();tinta()}
   else if(t.id==='cnx'){MT={...MT};for(const k of alvo)delete MT[k];save('marcas');larga();tinta()}
   else if(t.id==='cnf'){larga();tinta()}
+  else if(t.id==='cni')abreArte();
   else{const l=ordena([...alvo]),g=junto(l.map(k=>({k,...parte(k)}))),x=[];for(const q of g)x.push('“'+[...$('txt').querySelectorAll('.vs')].filter(e=>q.ks.includes(e.dataset.k)).map(e=>{const c=e.cloneNode(true);c.querySelectorAll('sup').forEach(u=>u.remove());return c.textContent.trim()}).join(' ')+'”\n'+refe(q));
     try{await navigator.clipboard.writeText(x.join('\n\n')+', '+VER[S.ver]);larga();tinta();toast(l.length>1?'Versículos copiados':'Versículo copiado')}catch(er){larga();tinta();toast('Não consegui copiar.')}}});
+// ---- imagem do versículo: desenhada no próprio aparelho, no modelo dos posts ----
+const jaFez=()=>{try{return localStorage.planoarte==='1'}catch(e){return false}};
+const AC=[['#ff7a1a','#1f1206','#fff','#d95c06','#fff'],['#062175','#fff','#ff7a1a','#2a4397','#ff7a1a'],['#fbf3ec','#1f1206','#ff7a1a','#ecd9c9','#ff7a1a']];
+let AR={cor:0,f:'s'},arUrl='',arArq=null,arN=0;
+function textoArte(){
+  const g=junto(ordena([...alvo]).map(k=>({k,...parte(k)}))),sp=[...$('txt').querySelectorAll('.vs')];
+  let t=g.map(q=>sp.filter(e=>q.ks.includes(e.dataset.k)).map(e=>{const c=e.cloneNode(true);c.querySelectorAll('sup').forEach(u=>u.remove());return c.textContent.trim()}).join(' ')).join(' … ').replace(/\s+/g,' ').trim().replace(/[,;:]$/,'.');
+  const ab=(t.match(/“/g)||[]).length,fe=(t.match(/”/g)||[]).length;if(ab>fe)t+='”';else if(fe>ab)t='“'+t;
+  const p=g[0],d=livre()?-1:plan.findIndex(l=>l.some(x=>x.b===p.b&&x.c===cur.c));
+  return{t,ref:g.map((q,i)=>i?refe(q).replace(/^.*:/,''):refe(q)).join(', '),v:VER[S.ver],dia:d>=0&&d<=now?d+1:0}}
+function desenha(x,cor,f){
+  const [bg,ink,fita,trilho,cheio]=AC[cor],st=f==='s',W=1080,H=st?1920:1440,cv=document.createElement('canvas'),c=cv.getContext('2d');cv.width=W;cv.height=H;
+  const fonte=(p,z)=>c.font=p+' '+z+'px Titulos, sans-serif',larg=(t,e)=>c.measureText(t).width+e*t.length;
+  const poe=(t,a,y,e,dir)=>{if(dir)a-=larg(t,e)-e;for(let i=0;i<t.length;i++)c.fillText(t[i],a+c.measureText(t.slice(0,i+1)).width-c.measureText(t[i]).width+e*i,y)};
+  c.fillStyle=bg;c.fillRect(0,0,W,H);c.textBaseline='alphabetic';
+  const rh=st?470:300,cy=rh-250,m=84;c.fillStyle=fita;c.beginPath();c.moveTo(m,0);c.lineTo(m+150,0);c.lineTo(m+150,rh);c.lineTo(m+75,rh-50);c.lineTo(m,rh);c.fill();
+  c.fillStyle=bg;c.fillRect(m+66,cy,18,146);c.fillRect(m+35,cy+146*.29,80,18);
+  c.fillStyle=ink;const ty=st?250:84;if(x.dia){fonte(850,84);poe('Dia '+x.dia,W-m,ty+72,-2.5,1);fonte(600,34);poe('de 181',W-m,ty+124,0,1)}
+  const fb=H-(st?300:78);if(x.dia){c.fillStyle=trilho;c.beginPath();c.rect(m,fb-14,912,14);c.fill();c.fillStyle=cheio;c.fillRect(m,fb-14,Math.max(912*x.dia/181,14),14);c.fillStyle=ink}
+  const by=x.dia?fb-52:fb-8;fonte(600,34);poe('Leia com a gente',m,by-54,0);fonte(850,40);poe('biblia6meses.com.br',m,by,-.8);poe('O Plano',W-m,by-39,-1.2,1);poe('Perfeito',W-m,by,-1.2,1);
+  const y0=rh+(st?80:60),y1=by-54-34-50,pal=x.t.split(' ');let z=132,l,e;
+  const quebra=w=>{const o=[];let a='';for(const p of pal){const q=a?a+' '+p:p;if(a&&larg(q,e)>w){o.push(a);a=p}else a=q}o.push(a);return o};
+  for(;z>=42;z-=2){e=-.03*z;fonte(850,z);l=quebra(912);if(l.length*z*1.05+128<=y1-y0&&l.every(t=>larg(t,e)<=912))break}
+  if(z<42)return null;
+  let lo=300,hi=912;while(hi-lo>4){const w=(lo+hi)/2;quebra(w).length>l.length?lo=w:hi=w}l=quebra(hi);
+  let y=y0+(y1-y0-(l.length*z*1.05+128))/2;for(const t of l){y+=z*1.05;poe(t,m,y-z*.22,e)}
+  fonte(800,46);poe(x.ref,m,y+66,-.5);fonte(600,30);poe(x.v,m,y+110,0);return cv}
+async function fazArte(){
+  const n=++arN,x=AR.x;for(const b of $('arte').querySelectorAll('[data-ac]'))b.setAttribute('aria-pressed',+b.dataset.ac===AR.cor);for(const b of $('arte').querySelectorAll('[data-af]'))b.setAttribute('aria-pressed',b.dataset.af===AR.f);
+  $('arte').classList.remove('nada');if(!$('arim').hasAttribute('src'))$('arst').textContent='Criando sua imagem…';
+  arArq=null;$('arsh').disabled=$('arbx').disabled=true;
+  try{await Promise.all([850,800,600].map(p=>document.fonts.load(p+' 60px Titulos','Aã')))}catch(e){}
+  if(n!==arN)return;const cv=desenha(x,AR.cor,AR.f);
+  if(!cv){$('arte').classList.add('nada');$('arim').removeAttribute('src');$('arst').textContent='Ficou texto demais para uma imagem. Feche e escolha menos versículos.';return}
+  const bl=await new Promise(k=>cv.toBlob(k,'image/png'));if(n!==arN)return;if(!bl){$('arst').textContent='Não consegui criar a imagem. Tente de novo.';return}
+  if(arUrl)URL.revokeObjectURL(arUrl);arUrl=URL.createObjectURL(bl);const nome=x.ref.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9]+/g,'-').toLowerCase()+'.png';
+  arArq=new File([bl],nome,{type:'image/png'});$('arim').src=arUrl;$('arim').alt='Imagem com '+x.ref+': '+x.t;$('arst').textContent='';
+  let pode=false;try{pode=!!navigator.canShare&&navigator.canShare({files:[arArq]})}catch(e){}$('arsh').hidden=!pode;$('arte').classList.toggle('so',!pode);$('arsh').disabled=$('arbx').disabled=false}
+function abreArte(){AR.x=textoArte();$('arst').textContent='';$('arim').removeAttribute('src');$('arte').showModal();$('art').focus();try{localStorage.planoarte='1'}catch(e){}fazArte()}
+$('arte').addEventListener('click',async e=>{const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.ac){AR.cor=+t.dataset.ac;fazArte()}else if(t.dataset.af){AR.f=t.dataset.af;fazArte()}
+  else if(t.id==='arx')$('arte').close();
+  else if(t.id==='arbx'&&arArq){const a=document.createElement('a');a.href=arUrl;a.download=arArq.name;document.body.append(a);a.click();a.remove()}
+  else if(t.id==='arsh'&&arArq)try{await navigator.share({files:[arArq]})}catch(er){if(er.name!=='AbortError')$('arst').textContent='Não consegui abrir o compartilhamento. Use Baixar ou segure o dedo na imagem.'}});
+$('arte').addEventListener('close',()=>{arN++;larga();tinta()});
 const parte=k=>{const m=/^(\S+) (\d+):(\d+)$/.exec(k);return m?{b:m[1],c:+m[2],a:+m[3],z:+m[3]}:{}};
 const junto=l=>{const o=[];for(const x of l){const p=o[o.length-1];if(p&&p.b===x.b&&p.c===x.c&&x.a===p.z+1&&p.g===x.g){p.z=x.a;p.ks.push(x.k)}else o.push({...x,ks:[x.k]})}return o};
 async function destaques(){
